@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090B12">
+  <title>chupuka — индекс</title>
+  <meta name="description" content="chupuka — нативный десктоп для Windows на Rust (egui/glow, Win32, аудио и медиа) и веб-сервисы на TypeScript и PostgreSQL.">
+  <meta property="og:title" content="chupuka — индекс">
+  <meta property="og:description" content="Нативный десктоп для Windows на Rust и веб-сервисы на TypeScript и PostgreSQL.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chupuka.github.io/">
+  <link rel="canonical" href="https://chupuka.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <canvas class="shader-canvas" id="shader-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header glass" data-header data-spotlight>
+      <a class="brand" href="#/" aria-label="chupuka — индекс">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect x="0.5" y="0.5" width="27" height="27" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+          <g fill="#8B6EFF">
+            <circle cx="6" cy="10" r="1.5"/>
+            <circle cx="6" cy="14" r="1.5"/>
+            <circle cx="6" cy="18" r="1.5"/>
+          </g>
+          <g fill="#22D3EE">
+            <circle cx="10" cy="6" r="1.5"/>
+            <circle cx="14" cy="6" r="1.5"/>
+            <circle cx="18" cy="6" r="1.5"/>
+            <circle cx="22" cy="6" r="1.5"/>
+            <circle cx="10" cy="22" r="1.5"/>
+            <circle cx="14" cy="22" r="1.5"/>
+            <circle cx="18" cy="22" r="1.5"/>
+            <circle cx="22" cy="22" r="1.5"/>
+          </g>
+        </svg>
+        <span class="brand-name">chupuka</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы">
+        <a href="#/" data-nav>Индекс</a>
+        <a href="#/projects" data-nav>Проекты</a>
+        <a href="#/about" data-nav>О себе</a>
+      </nav>
+      <div class="telemetry" data-telemetry data-state="loading" aria-label="Москва: текущее время и погода">
+        <span class="telemetry__dot" aria-hidden="true"></span>
+        <span class="telemetry__time" data-telemetry-time>MSK --:--:--</span>
+        <span class="telemetry__sep" aria-hidden="true">·</span>
+        <span class="telemetry__weather" data-telemetry-weather>погода…</span>
+      </div>
+      <a class="github-link" href="https://github.com/chupuka" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="view" data-view="index" aria-labelledby="index-title">
+        <div class="intro">
+          <p class="intro-kicker">Systems &amp; Web Developer</p>
+          <h1 id="index-title" class="intro-title">chupuka</h1>
+          <p class="intro-text">Разрабатываю нативный десктоп для Windows на Rust (egui/glow, Win32, аудио и медиа) и веб-сервисы на TypeScript и PostgreSQL. Без Electron и WebView: один exe, низкий RAM и кастомный рендер.</p>
+        </div>
+
+        <section class="section" aria-labelledby="now-title">
+          <div class="section-head">
+            <h2 id="now-title" class="section-title">Сейчас</h2>
+            <span class="section-meta">NOW</span>
+          </div>
+          <div id="now-list" class="now-list glass" data-spotlight></div>
+        </section>
+
+        <section class="section" aria-labelledby="timeline-title">
+          <div class="section-head">
+            <h2 id="timeline-title" class="section-title">Таймлайн</h2>
+            <span class="section-meta">ЭТАПЫ</span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+
+        <section class="section" aria-labelledby="index-projects-title">
+          <div class="section-head">
+            <h2 id="index-projects-title" class="section-title">Ключевые проекты</h2>
+            <a class="section-link" href="#/projects">Все проекты →</a>
+          </div>
+          <div id="project-index" class="project-index glass" data-spotlight></div>
+        </section>
+      </section>
+
+      <section class="view" data-view="projects" aria-labelledby="projects-title" hidden>
+        <div class="section-head section-head--page">
+          <div>
+            <h1 id="projects-title" class="page-title">Проекты</h1>
+            <p class="page-lead">Нативные приложения для Windows и веб-сервисы: стек, метрики и ссылки на репозитории.</p>
+          </div>
+          <div class="project-controls">
+            <div class="filter-bar" role="group" aria-label="Фильтр проектов" data-filter-bar></div>
+            <p class="data-status" data-data-status data-state="loading" role="status"><span class="status-dot" aria-hidden="true"></span><span data-status-text>Загружаю данные GitHub…</span></p>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid" aria-busy="true"></div>
+        <p class="visually-hidden" id="filter-announcer" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="view" data-view="about" aria-labelledby="about-title" hidden>
+        <div class="section-head section-head--page">
+          <div>
+            <h1 id="about-title" class="page-title">О себе</h1>
+            <p class="page-lead">Инженерный подход, стек по задачам и принципы разработки.</p>
+          </div>
+        </div>
+        <div id="about-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-led">
+        <div class="led-stage">
+          <canvas class="led-canvas" id="led-canvas" role="img" aria-label="Точечная надпись CHUPUKA, подсвечивается при наведении курсора.">CHUPUKA</canvas>
+        </div>
+        <div class="footer-meta">
+          <span>© <span data-year>2026</span> chupuka</span>
+          <a href="https://github.com/chupuka" target="_blank" rel="noopener noreferrer">github.com/chupuka</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript glass">
+      <p>Для интерактивного индекса и фильтрации нужен JavaScript. Репозитории доступны на <a href="https://github.com/chupuka">github.com/chupuka</a>.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
